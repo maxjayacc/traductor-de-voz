@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcripción de Voz a Texto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ Transcripción de Voz a Texto</h1>
+            <p class="subtitle">Habla y ve tu voz convertirse en texto en tiempo real</p>
+        </header>
+
+        <main>
+            <div class="control-panel">
+                <button id="startBtn" class="btn btn-primary">
+                    <span class="icon">🎤</span>
+                    <span class="text">Iniciar Grabación</span>
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <span class="icon">⏹️</span>
+                    <span class="text">Detener</span>
+                </button>
+                <button id="clearBtn" class="btn btn-danger">
+                    <span class="icon">🗑️</span>
+                    <span class="text">Limpiar</span>
+                </button>
+            </div>
+
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Listo para grabar</span>
+            </div>
+
+            <div class="language-selector">
+                <label for="languageSelect">Idioma:</label>
+                <select id="languageSelect">
+                    <option value="es-ES" selected>Español (España)</option>
+                    <option value="es-MX">Español (México)</option>
+                    <option value="es-AR">Español (Argentina)</option>
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="fr-FR">Français</option>
+                    <option value="de-DE">Deutsch</option>
+                    <option value="it-IT">Italiano</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                </select>
+            </div>
+
+            <div class="transcription-box">
+                <div class="interim-result" id="interimResult"></div>
+                <div class="final-result" id="finalResult"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="punctuateBtn" class="btn btn-accent">
+                    <span class="icon">✍️</span>
+                    <span class="text">Agregar Puntuación</span>
+                </button>
+                <button id="copyBtn" class="btn btn-outline">
+                    <span class="icon">📋</span>
+                    <span class="text">Copiar Texto</span>
+                </button>
+                <button id="downloadBtn" class="btn btn-outline">
+                    <span class="icon">💾</span>
+                    <span class="text">Descargar</span>
+                </button>
+            </div>
+
+            <div class="punctuation-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoPunctuate" />
+                    <span>Agregar puntuación automáticamente</span>
+                </label>
+            </div>
+
+            <div class="info-box">
+                <h3>ℹ️ Información</h3>
+                <ul>
+                    <li>Usa Chrome, Edge o Safari para mejor compatibilidad</li>
+                    <li>Permite el acceso al micrófono cuando se solicite</li>
+                    <li>El texto se transcribe en tiempo real mientras hablas</li>
+                    <li>Usa el botón "Agregar Puntuación" para mejorar el formato del texto</li>
+                    <li>Activa la puntuación automática para aplicarla mientras grabas</li>
+                    <li>Puedes pausar y reanudar la grabación cuando quieras</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Hecho con ❤️ usando Web Speech API</p>
+        </footer>
+    </div>
+
+    <script src="punctuation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
